@@ -1,0 +1,26 @@
+# Địa chỉ model
+ocsvm_model_path: "models/ocsvm_pipeline.pkl"
+cnn_model_path:   "models/cnn_classifier.h5"
+
+# Thông số cấu hình xử lý âm thanh đầu vào
+sample_rate: 16000       
+fmax: 8000               
+hop_length: 256          
+n_mels: 128              
+target_frames: 64        
+
+# Cửa sổ trượt
+window_duration: 2.0     # mỗi cửa sổ trượt dài 2.0 giây 
+window_stride: 1.0       # khoảng cách giữa hai cửa sổ trượt 1.0 giây
+
+# CNN  mapping 
+class_label_map:
+  0: "noise"
+  1: "gasoline"
+
+# Trọng số fusion (ưu tiên vision hay audio hơn)
+w_vision: 0.6
+w_audio:  0.4
+
+# Ngưỡng quyết định (nếu |score_gasoline - score_electric| < delta → "uncertain")
+delta: 0.20
